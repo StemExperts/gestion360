@@ -495,7 +495,7 @@ function params() {
     pos:     p.get('Poste')      || p.get('pos')      || '',
     company:      p.get('Pharmacie')    || p.get('Nom de la pharmacie') || p.get('cie') || p.get('company')      || '',
     // Personne évaluée : liste déroulante unique (format « Prénom Nom »)
-    evalName:     (p.get('collegue') || p.get('collègue') || p.get('Collègue à évaluer') || p.get('pair') || p.get('evalue') || p.get('employe') || '').trim(),
+    evalName:     (p.get('evalue') || p.get('évalué') || p.get('collegue') || p.get('collègue') || '').trim(),
     date_atelier: p.get('date_atelier') || p.get('dateAtelier')  || '',
     // Responsabilités: alias order A,D,E,C,B → questions 1,2,3,4,5
     a: +p.get('a'), // Q1 – Définir les gains

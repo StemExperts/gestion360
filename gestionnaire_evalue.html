@@ -496,6 +496,8 @@ function params() {
     company:      p.get('Pharmacie')    || p.get('Nom de la pharmacie') || p.get('cie') || p.get('company')      || '',
     evalPrenom:   p.get('prénom_évalué') || p.get('prenom_evalue') || p.get('Prénom (personne à évaluer)') || '',
     evalNom:      p.get('nom_évalué')    || p.get('nom_evalue')    || p.get('Nom (personne à évaluer)')    || '',
+    // Personne évaluée : liste déroulante (paramètre « evalue », format « Prénom Nom »)
+    evalName:     (p.get('evalue') || p.get('évalué') || p.get('gestionnaire') || '').trim(),
     date_atelier: p.get('date_atelier') || p.get('dateAtelier')  || '',
     // Responsabilités: alias order A,D,E,C,B → questions 1,2,3,4,5
     a: +p.get('a'), // Q1 – Définir les gains
@@ -569,7 +571,7 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('content').style.display = 'block';
 
   // Titre : personne évaluée mise à l'avant-plan
-  const evalName = [p.evalPrenom, p.evalNom].filter(Boolean).join(' ');
+  const evalName = p.evalName || [p.evalPrenom, p.evalNom].filter(Boolean).join(' ');
   document.getElementById('mainTitle').textContent = evalName
     ? `Évaluation de ${evalName}`
     : "Évaluation d'un gestionnaire";
